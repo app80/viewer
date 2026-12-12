@@ -1,0 +1,2118 @@
+/* ===== GENERAL ===== */
+body {
+  background: #f5f7fb;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.sap-icon {
+  font-size: 100px; /* ajusta el tamaño aquí */
+}
+
+/* ===== LAYOUT ===== */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.header-left img {
+  height: 60px;
+}
+
+.empresa-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.empresa-nombre {
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.empresa-email {
+  font-size: 12px;
+  color: #555;
+}
+
+.table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.table td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* columnas específicas */
+.table th:nth-child(1),
+.table td:nth-child(1) {
+  width: 60px;
+}
+
+.table th:nth-child(2),
+.table td:nth-child(2) {
+  width: 200px;
+}
+
+.table th:nth-child(3),
+.table td:nth-child(3) {
+  width: 250px;
+}
+
+.table th:nth-child(4),
+.table td:nth-child(4),
+.table th:nth-child(5),
+.table td:nth-child(5) {
+  width: 120px;
+}
+
+.table th:nth-child(6),
+.table td:nth-child(6) {
+  width: 100px;
+}
+
+.table th:nth-child(7),
+.table td:nth-child(7) {
+  width: 100px;
+}
+
+.table th:nth-child(8),
+.table td:nth-child(8) {
+  width: 100px;
+}
+
+/* 🔥 IMPORTANTE COTIZACION*/
+#ColumnaDetalles {
+  table-layout: fixed;
+  width: 150%;
+}
+
+/* columnas específicas */
+#ColumnaDetalles th:nth-child(1),  /* Item */
+#ColumnaDetalles td:nth-child(1) {
+  width: 3%;
+}
+
+#ColumnaDetalles th:nth-child(2), /* Part */
+#ColumnaDetalles td:nth-child(2) {
+  width: 15%;
+}
+
+#ColumnaDetalles th:nth-child(3), /* Description 🔥 */
+#ColumnaDetalles td:nth-child(3) {
+  width: 20%;
+}
+
+#ColumnaDetalles th:nth-child(4), /* Shell */
+#ColumnaDetalles td:nth-child(4) {
+  width: 8%;
+}
+
+#ColumnaDetalles th:nth-child(5), /* Total Shell */
+#ColumnaDetalles td:nth-child(5) {
+  width: 8%;
+}
+
+#ColumnaDetalles th:nth-child(6), /* Lead */
+#ColumnaDetalles td:nth-child(6) {
+  width: 8%;
+}
+
+#ColumnaDetalles th:nth-child(7), /* Warranty */
+#ColumnaDetalles td:nth-child(7) {
+  width: 8%;
+}
+
+#ColumnaDetalles th:nth-child(8), /* CD */
+#ColumnaDetalles td:nth-child(8) {
+  width: 3%;
+}
+
+#ColumnaDetalles th:nth-child(9), /* Qty */
+#ColumnaDetalles td:nth-child(9) {
+  width: 3%;
+}
+
+#ColumnaDetalles th:nth-child(10), /* Unidad de Medida */
+#ColumnaDetalles td:nth-child(10) {
+  width: 5%;
+}
+
+/* precios y totales */
+#ColumnaDetalles th:nth-child(11), /* Price */
+#ColumnaDetalles td:nth-child(11) {
+  width: 6%;
+}
+
+#ColumnaDetalles th:nth-child(12), /* Discount */
+#ColumnaDetalles td:nth-child(12) {
+  width: 4%;
+}
+
+#ColumnaDetalles th:nth-child(13),/* Unit Price */
+#ColumnaDetalles td:nth-child(13) {
+  width: 6%;
+}
+
+#ColumnaDetalles th:nth-child(14),/* Total Items */
+#ColumnaDetalles td:nth-child(14) {
+  width: 6%;
+}
+
+#ColumnaDetalles th:nth-child(15),/* myprice */
+#ColumnaDetalles td:nth-child(15) {
+  width: 6%;
+}
+
+#ColumnaDetalles th:nth-child(16),/* ganancias */
+#ColumnaDetalles td:nth-child(16) {
+  width: 6%;
+}
+
+#ColumnaDetalles th:nth-child(17),/* acciones */
+#ColumnaDetalles td:nth-child(17) {
+  width: 6%;
+}
+
+/* 🔥 comportamiento del texto */
+#ColumnaDetalles td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 👇 SOLO description puede hacer wrap */
+#ColumnaDetalles td:nth-child(3) {
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* 🔥 EDIT INVOICE*/
+#Columnas_edit_invoice {
+  table-layout: fixed;
+  width: 150%;
+}
+
+/* columnas específicas */
+#Columnas_edit_invoice th:nth-child(1),  /* Item */
+#Columnas_edit_invoice td:nth-child(1) {
+  width: 3%;
+}
+
+#Columnas_edit_invoice th:nth-child(2), /* Part */
+#Columnas_edit_invoice td:nth-child(2) {
+  width: 15%;
+}
+
+#Columnas_edit_invoice th:nth-child(3), /* Description 🔥 */
+#Columnas_edit_invoice td:nth-child(3) {
+  width: 20%;
+}
+
+#Columnas_edit_invoice th:nth-child(4), /* Shell */
+#Columnas_edit_invoice td:nth-child(4) {
+  width: 8%;
+}
+
+#Columnas_edit_invoice th:nth-child(5), /* Total Shell */
+#Columnas_edit_invoice td:nth-child(5) {
+  width: 8%;
+}
+
+#Columnas_edit_invoice th:nth-child(6), /* Lead */
+#Columnas_edit_invoice td:nth-child(6) {
+  width: 8%;
+}
+
+#Columnas_edit_invoice th:nth-child(7), /* Warranty */
+#Columnas_edit_invoice td:nth-child(7) {
+  width: 8%;
+}
+
+#Columnas_edit_invoice th:nth-child(8), /* CD */
+#Columnas_edit_invoice td:nth-child(8) {
+  width: 3%;
+}
+
+#Columnas_edit_invoice th:nth-child(9), /* Qty */
+#Columnas_edit_invoice td:nth-child(9) {
+  width: 3%;
+}
+
+#Columnas_edit_invoice th:nth-child(10), /* Unit */
+#Columnas_edit_invoice td:nth-child(10) {
+  width: 3%;
+}
+
+/* precios y totales */
+#Columnas_edit_invoice th:nth-child(11), /* Price */
+#Columnas_edit_invoice td:nth-child(11) {
+  width: 6%;
+}
+
+#Columnas_edit_invoice th:nth-child(12), /* Discount */
+#Columnas_edit_invoice td:nth-child(12) {
+  width: 4%;
+}
+
+#Columnas_edit_invoice th:nth-child(13),/* Unit Price */
+#Columnas_edit_invoice td:nth-child(13) {
+  width: 6%;
+}
+
+#Columnas_edit_invoice th:nth-child(14),/* Total Items */
+#Columnas_edit_invoice td:nth-child(14) {
+  width: 6%;
+}
+
+#Columnas_edit_invoice th:nth-child(15),/* myprice */
+#Columnas_edit_invoice td:nth-child(15) {
+  width: 6%;
+}
+
+#Columnas_edit_invoice th:nth-child(16),/* ganancias */
+#Columnas_edit_invoice td:nth-child(16) {
+  width: 6%;
+}
+
+#tablaEditarPacking {
+  table-layout: fixed;
+  width: 110%;
+}
+
+/* columnas específicas */
+#tablaEditarPacking th:nth-child(1),  /* Item */
+#tablaEditarPacking td:nth-child(1) {
+  width: 3%;
+}
+
+#tablaEditarPacking th:nth-child(2), /* Part */
+#tablaEditarPacking td:nth-child(2) {
+  width: 10%;
+}
+
+#tablaEditarPacking th:nth-child(3), /* Description 🔥 */
+#tablaEditarPacking td:nth-child(3) {
+  width: 20%;
+}
+
+#tablaEditarPacking th:nth-child(4), /* Serial */
+#tablaEditarPacking td:nth-child(4) {
+  width: 6%;
+}
+
+#tablaEditarPacking th:nth-child(5), /* Warranty */
+#tablaEditarPacking td:nth-child(5) {
+  width: 5%;
+}
+
+#tablaEditarPacking th:nth-child(6), /* Shelf Life */
+#tablaEditarPacking td:nth-child(6) {
+  width: 5%;
+}
+
+#tablaEditarPacking th:nth-child(7), /* CD */
+#tablaEditarPacking td:nth-child(7) {
+  width: 3%;
+}
+
+#tablaEditarPacking th:nth-child(8), /* qty */
+#tablaEditarPacking td:nth-child(8) {
+  width: 3%;
+}
+
+#tablaEditarPacking th:nth-child(9), /* unit */
+#tablaEditarPacking td:nth-child(9) {
+  width: 3%;
+}
+
+/* 🔥 comportamiento del texto */
+#Columnas_edit_invoice td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 👇 SOLO description puede hacer wrap */
+#Columnas_edit_invoice td:nth-child(3) {
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* 🔥 NEW INVOICE*/
+#Columnas_new_invoice {
+  table-layout: fixed;
+  width: 150%;
+}
+
+/* columnas específicas */
+#Columnas_new_invoice th:nth-child(1),  /* Item */
+#Columnas_new_invoice td:nth-child(1) {
+  width: 3%;
+}
+
+#Columnas_new_invoice th:nth-child(2), /* Part */
+#Columnas_new_invoice td:nth-child(2) {
+  width: 15%;
+}
+
+#Columnas_new_invoice th:nth-child(3), /* Description 🔥 */
+#Columnas_new_invoice td:nth-child(3) {
+  width: 20%;
+}
+
+#Columnas_new_invoice th:nth-child(4), /* Shell */
+#Columnas_new_invoice td:nth-child(4) {
+  width: 8%;
+}
+
+#Columnas_new_invoice th:nth-child(5), /* Total Shell */
+#Columnas_new_invoice td:nth-child(5) {
+  width: 8%;
+}
+
+#Columnas_new_invoice th:nth-child(6), /* Lead */
+#Columnas_new_invoice td:nth-child(6) {
+  width: 8%;
+}
+
+#Columnas_new_invoice th:nth-child(7), /* Warranty */
+#Columnas_new_invoice td:nth-child(7) {
+  width: 8%;
+}
+
+#Columnas_new_invoice th:nth-child(8), /* CD */
+#Columnas_new_invoice td:nth-child(8) {
+  width: 3%;
+}
+
+#Columnas_new_invoice th:nth-child(9), /* Qty */
+#Columnas_new_invoice td:nth-child(9) {
+  width: 3%;
+}
+
+#Columnas_new_invoice th:nth-child(10), /* unit */
+#Columnas_new_invoice td:nth-child(10) {
+  width: 3%;
+}
+
+/* precios y totales */
+#Columnas_new_invoice th:nth-child(11), /* Price */
+#Columnas_new_invoice td:nth-child(11) {
+  width: 6%;
+}
+
+#Columnas_new_invoice th:nth-child(12), /* Discount */
+#Columnas_new_invoice td:nth-child(12) {
+  width: 4%;
+}
+
+#Columnas_new_invoice th:nth-child(13),/* Unit Price */
+#Columnas_new_invoice td:nth-child(13) {
+  width: 6%;
+}
+
+#Columnas_new_invoice th:nth-child(14),/* Total Items */
+#Columnas_new_invoice td:nth-child(14) {
+  width: 6%;
+}
+
+#Columnas_new_invoice th:nth-child(15),/* myprice */
+#Columnas_new_invoice td:nth-child(15) {
+  width: 6%;
+}
+
+#Columnas_new_invoice th:nth-child(16),/* ganancias */
+#Columnas_new_invoice td:nth-child(16) {
+  width: 6%;
+}
+
+#Columnas_new_invoice th:nth-child(17),/* accion */
+#Columnas_new_invoice td:nth-child(17) {
+  width: 6%;
+}
+
+#Columnas_new_invoice th:nth-child(18),/* accion */
+#Columnas_new_invoice td:nth-child(18) {
+  width: 6%;
+}
+
+/* 🔥 comportamiento del texto */
+#Columnas_new_invoice td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 👇 SOLO description puede hacer wrap */
+#Columnas_new_invoice td:nth-child(3) {
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* 🔥 IMPORTANTE INVOICE*/
+#ColumnaInvoice {
+  table-layout: fixed;
+  width: 150%;
+}
+
+/* columnas específicas */
+#ColumnaInvoice th:nth-child(1),  /* Item */
+#ColumnaInvoice td:nth-child(1) {
+  width: 3%;
+}
+
+#ColumnaInvoice th:nth-child(2), /* Part */
+#ColumnaInvoice td:nth-child(2) {
+  width: 15%;
+}
+
+#ColumnaInvoice th:nth-child(3), /* Description 🔥 */
+#ColumnaInvoice td:nth-child(3) {
+  width: 20%;
+}
+
+#ColumnaInvoice th:nth-child(4), /* Shell */
+#ColumnaInvoice td:nth-child(4) {
+  width: 8%;
+}
+
+#ColumnaInvoice th:nth-child(5), /* Total Shell */
+#ColumnaInvoice td:nth-child(5) {
+  width: 8%;
+}
+
+#ColumnaInvoice th:nth-child(6), /* Lead */
+#ColumnaInvoice td:nth-child(6) {
+  width: 8%;
+}
+
+#ColumnaInvoice th:nth-child(7), /* Warranty */
+#ColumnaInvoice td:nth-child(7) {
+  width: 8%;
+}
+
+#ColumnaInvoice th:nth-child(8), /* CD */
+#ColumnaInvoice td:nth-child(8) {
+  width: 3%;
+}
+
+#ColumnaInvoice th:nth-child(9), /* Qty */
+#ColumnaInvoice td:nth-child(9) {
+  width: 3%;
+}
+
+/* precios y totales */
+#ColumnaInvoice th:nth-child(10), /* Price */
+#ColumnaInvoice td:nth-child(10) {
+  width: 6%;
+}
+
+#ColumnaInvoice th:nth-child(11), /* Discount */
+#ColumnaInvoice td:nth-child(11) {
+  width: 4%;
+}
+
+#ColumnaInvoice th:nth-child(12),/* Unit Price */
+#ColumnaInvoice td:nth-child(12) {
+  width: 6%;
+}
+
+#ColumnaInvoice th:nth-child(13),/* Freight */
+#ColumnaInvoice td:nth-child(13) {
+  width: 4%;
+}
+
+#CColumnaInvoice th:nth-child(14),/* Total Items */
+#CColumnaInvoice td:nth-child(14) {
+  width: 6%;
+}
+
+/* acciones */
+#ColumnaInvoice th:nth-child(15),
+#ColumnaInvoice td:nth-child(15) {
+  width: 6%;
+}
+
+/* 🔥 comportamiento del texto */
+#ColumnaInvoice td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 👇 SOLO description puede hacer wrap */
+#ColumnaInvoice td:nth-child(3) {
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* 🔥 IMPORTANTE PACKING*/
+#ColumnaPacking {
+  table-layout: fixed;
+  width: 150%;
+}
+
+/* columnas específicas */
+#ColumnaPacking th:nth-child(1),  /* Item */
+#ColumnaPacking td:nth-child(1) {
+  width: 3%;
+}
+
+#ColumnaPacking th:nth-child(2), /* Part */
+#ColumnaPacking td:nth-child(2) {
+  width: 15%;
+}
+
+#ColumnaPacking th:nth-child(3), /* Description 🔥 */
+#ColumnaPacking td:nth-child(3) {
+  width: 20%;
+}
+
+#ColumnaPacking th:nth-child(4), /* Shell */
+#ColumnaPacking td:nth-child(4) {
+  width: 8%;
+}
+
+#ColumnaPacking th:nth-child(5), /* Total Shell */
+#ColumnaPacking td:nth-child(5) {
+  width: 8%;
+}
+
+#ColumnaPacking th:nth-child(6), /* Lead */
+#ColumnaPacking td:nth-child(6) {
+  width: 8%;
+}
+
+#ColumnaPacking th:nth-child(7), /* CD */
+#ColumnaPacking td:nth-child(7) {
+  width: 3%;
+}
+
+#ColumnaPacking th:nth-child(8), /* Qty */
+#ColumnaPacking td:nth-child(8) {
+  width: 3%;
+}
+
+#ColumnaPacking th:nth-child(9), /* Unit */
+#ColumnaPacking td:nth-child(9) {
+  width: 3%;
+}
+
+/* precios y totales */
+#ColumnaPacking th:nth-child(10), /* Price */
+#ColumnaPacking td:nth-child(10) {
+  width: 6%;
+}
+
+#ColumnaPacking th:nth-child(11), /* Discount */
+#ColumnaPacking td:nth-child(11) {
+  width: 4%;
+}
+
+#ColumnaPacking th:nth-child(12),/* Unit Price */
+#ColumnaPacking td:nth-child(12) {
+  width: 6%;
+}
+
+#ColumnaPacking th:nth-child(13),/* Total Items */
+#ColumnaPacking td:nth-child(13) {
+  width: 6%;
+}
+
+#ColumnaPacking th:nth-child(14),
+#ColumnaPacking td:nth-child(14) {
+  width: 6%;
+}
+
+/* acciones */
+#ColumnaPacking th:nth-child(15),
+#ColumnaPacking td:nth-child(15) {
+  width: 8%;
+}
+
+/* 🔥 comportamiento del texto */
+#ColumnaPacking td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 👇 SOLO description puede hacer wrap */
+#ColumnaPacking td:nth-child(3) {
+  white-space: normal;
+  word-break: break-word;
+}
+
+.item-number {
+  background: #4a90e2;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* modo edición elegante */
+.editando {
+  border: 2px solid #5dade2 !important; /* azul suave */
+  background: #eef6fc; /* fondo claro */
+}
+
+/* badge de edición */
+.badge-editando {
+  background: #5dade2;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  background: #1e2a38;
+  color: white;
+  padding-top: 20px;
+  width: 240px;
+  min-width: 240px; /* 🔥 CLAVE */
+  flex-shrink: 0; /* 🔥 EVITA QUE SE ENCOJA */
+  padding-left: 20px;
+  font-size: 20px;
+}
+
+.sidebar h4 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 12px 20px;
+  color: #cfd8e3;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.sidebar a:hover {
+  background: #2e4157;
+  color: white;
+}
+
+.menu-item {
+  cursor: pointer;
+  padding: 10px;
+  font-weight: 500;
+}
+
+.menu-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.submenu {
+  display: none;
+  padding-left: 15px;
+}
+
+.submenu a {
+  display: block;
+  padding: 6px 10px;
+  font-size: 18px;
+}
+
+/* ===== PANEL ===== */
+.main-panel {
+  flex: 1;
+  padding: 30px;
+  animation: fadein 0.3s;
+}
+
+/* ===== TITULOS ===== */
+h5,
+h6 {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+/* ===== LABELS ===== */
+label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+/* ===== INPUTS ===== */
+.form-control {
+  border-radius: 8px;
+  border: 1px solid #e0e6ed;
+}
+
+/* ===== BOTONES ===== */
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background: #4a90e2;
+  border: none;
+}
+
+.btn-success {
+  background: #2ecc71;
+  border: none;
+}
+
+/* ===== CARDS 3D ===== */
+.card {
+  border: none;
+  border-radius: 14px;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.05),
+    0 10px 25px rgba(0, 0, 0, 0.05);
+
+  /* SOLO cards animan */
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.card:hover {
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.08),
+    0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.badge-cotizacion {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #4a90e2, #357abd);
+  color: white;
+  font-weight: 500;
+  font-size: 14px;
+  box-shadow: 0 4px 10px rgba(74, 144, 226, 0.3);
+}
+
+/* ===== BORDE IZQUIERDO ===== */
+.card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 5px;
+  border-radius: 14px 0 0 14px;
+}
+
+/* ===== TIPOS DE CARD ===== */
+.card-product::before {
+  background: linear-gradient(180deg, #4a90e2, #357abd);
+}
+
+.card-commercial::before {
+  background: linear-gradient(180deg, #2ecc71, #27ae60);
+}
+
+/* ===== TABLA ===== */
+.table {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table thead {
+  background: #4a90e2;
+  color: white;
+}
+
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+.table tbody tr:hover {
+  background: #f2f6ff;
+}
+
+/* ===== TABLA CONTAINER ===== */
+.table-container {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+
+  overflow-x: auto; /* 👈 activa scroll horizontal solo cuando sea necesario */
+}
+
+/* ===== DASHBOARD ===== */
+.dashboard-card {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== MODAL ===== */
+.modal-header {
+  background: #1e2a38;
+  color: white;
+  display: flex;
+  text-align: center;
+}
+
+.modal-title {
+  font-weight: 600;
+  color: white;
+}
+
+/* ===== DETALLES ===== */
+.detalle-seccion {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 8px;
+  background: #f8f9fb;
+  border: 1px solid #e3e6ea;
+}
+
+.detalle-seccion h6 {
+  margin-bottom: 10px;
+}
+
+/* ===== COPIABLE ===== */
+td.copiable {
+  cursor: pointer;
+  position: relative;
+}
+
+td.copiable:hover {
+  color: #0d6efd;
+  font-weight: 500;
+}
+
+td.copiable::after {
+  content: "Copiar";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2c3e50;
+  color: white;
+  font-size: 12px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  opacity: 0;
+  transition: 0.2s;
+}
+
+td.copiable:hover::after {
+  opacity: 1;
+}
+
+/* ===== MENU ===== */
+.menu-btn {
+  display: none;
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 1000;
+  font-size: 22px;
+  background: #1e2a38;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+}
+
+.custom-modal {
+  max-width: 95%;
+}
+
+.modal-content {
+  border-radius: 10px;
+  min-height: 60vh;
+}
+
+/* 🔥 QUE LA TABLA NO ROMPA */
+.modal-body {
+  overflow-x: auto;
+}
+
+/* 🔥 TABLA RESPONSIVE */
+.modal-body table {
+  min-width: 1200px;
+}
+
+/* 🔥 ancho dinámico restando sidebar */
+.custom-modal-layout {
+  margin-left: 20px;
+  margin-right: 20px;
+
+  max-width: 100%;
+}
+
+/* 🔥 centrar verticalmente */
+.modal-dialog {
+  margin-top: 30px;
+}
+
+/* 🔥 evitar que la tabla se comprima */
+.modal-body {
+  overflow-x: auto;
+}
+
+/* 🔥 tabla con ancho mínimo */
+.modal-body table {
+  min-width: 1200px;
+}
+
+#tablaClientesTable {
+  table-layout: fixed;
+  width: 100%;
+}
+
+/* Company (más ancho) */
+#tablaClientesTable th:nth-child(1),
+#tablaClientesTable td:nth-child(1) {
+  width: 30%;
+}
+
+/* Phone (más pequeño) */
+#tablaClientesTable th:nth-child(2),
+#tablaClientesTable td:nth-child(2) {
+  width: 15%;
+}
+
+/* Contact */
+#tablaClientesTable th:nth-child(3),
+#tablaClientesTable td:nth-child(3) {
+  width: 20%;
+}
+
+/* Email */
+#tablaClientesTable th:nth-child(4),
+#tablaClientesTable td:nth-child(4) {
+  width: 20%;
+}
+
+/* Acciones */
+#tablaClientesTable th:nth-child(5),
+#tablaClientesTable td:nth-child(5) {
+  width: 15%;
+}
+
+#toastCopiado {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+
+  background: #198754; /* verde elegante */
+  color: #fff;
+
+  padding: 10px 18px;
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+
+  z-index: 9999;
+}
+
+#tooltipCopiado {
+  position: absolute;
+
+  background: #fff; /* 🔥 fondo blanco */
+  color: #198754; /* 🔥 verde elegante (bootstrap success) */
+
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+
+  border-radius: 6px;
+  border: 1px solid #198754;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+
+  opacity: 0;
+  transition: all 0.15s ease;
+
+  z-index: 9999;
+  pointer-events: none;
+}
+
+#tooltipCopiado.show {
+  opacity: 1;
+  transform: translate(-50%, -5px);
+}
+
+#toastCopiado.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.quote-cell {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.quote-cell:hover {
+  color: blue;
+  transform: scale(1.03);
+}
+
+.imagenlogo {
+  max-width: 100%;
+  height: auto;
+}
+
+.fila-seleccionada td {
+  background-color: #dfe3e6 !important;
+  transition: background-color 0.2s ease;
+}
+
+.fila-bloqueada {
+  background: #e9ecef !important;
+  color: #6c757d;
+}
+
+.fila-bloqueada td {
+  opacity: 0.85;
+}
+
+.fila-bloqueada:hover {
+  background: #e9ecef !important;
+}
+
+/* ===== ANIMACION ===== */
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: -240px;
+    top: 0;
+    height: 100vh;
+    z-index: 999;
+  }
+
+  .sidebar.activo {
+    left: 0;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .main-panel {
+    padding: 20px;
+  }
+}
+
+/* ================================
+   LOGIN / REGISTER AERONAUTICAL
+================================ */
+
+.login-body {
+  background: #f5f7fb;
+  height: 100vh;
+}
+
+.login-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* PANEL IZQUIERDO */
+
+.brand-panel {
+  width: 45%;
+  background: #1e2a38;
+  color: white;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 40px;
+}
+
+.brand-content {
+  max-width: 400px;
+}
+
+.airplane {
+  font-size: 90px;
+  margin-bottom: 20px;
+}
+
+.brand-panel h1 {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.brand-panel h5 {
+  color: #4a90e2;
+  margin-top: 20px;
+}
+
+.brand-panel hr {
+  width: 120px;
+  border: 2px solid #4a90e2;
+  opacity: 1;
+}
+
+.platforms {
+  margin-top: 30px;
+  font-size: 18px;
+  line-height: 2;
+}
+
+/* PANEL DERECHO */
+
+.login-panel {
+  width: 55%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 450px;
+  padding: 45px;
+  animation: fadein 0.5s;
+}
+
+.user-icon {
+  font-size: 60px;
+  margin-bottom: 10px;
+}
+
+.separator {
+  text-align: center;
+  color: #888;
+  margin: 25px 0;
+  position: relative;
+}
+
+.separator::before,
+.separator::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 40%;
+  height: 1px;
+  background: #ddd;
+}
+
+.separator::before {
+  left: 0;
+}
+
+.separator::after {
+  right: 0;
+}
+
+.license {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* ==========================================
+   CAMPOS EDITABLES - MODIFY PACKING
+========================================== */
+
+.editable-packing {
+  background-color: #fff8d6 !important;
+  border: 2px solid #f0ad00 !important;
+  font-weight: 600;
+  color: #1b2a3a;
+}
+
+.editable-packing:focus {
+  background-color: #fffbe8 !important;
+  border-color: #ff9800 !important;
+  box-shadow: 0 0 0 0.2rem rgba(255, 152, 0, 0.2);
+}
+
+/* ==========================================
+   CAMPOS NO EDITABLES
+========================================== */
+
+.readonly-packing {
+  background-color: #f1f3f5 !important;
+  color: #495057 !important;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+     CAMPOS EDITABLES - MODIFY PACKING
+  ========================================== */
+
+.editable-packing,
+.editable-item {
+  background-color: #fff8d6 !important;
+  border: 2px solid #f0ad00 !important;
+  font-weight: 600;
+  color: #1b2a3a;
+}
+
+.editable-packing:focus,
+.editable-item:focus {
+  background-color: #fffbe8 !important;
+  border-color: #ff9800 !important;
+  box-shadow: 0 0 0 0.2rem rgba(255, 152, 0, 0.2);
+}
+
+.readonly-packing {
+  background-color: #f1f3f5 !important;
+  color: #495057 !important;
+  cursor: not-allowed;
+}
+
+.editable-label {
+  font-weight: 600;
+}
+
+.editable-label::after {
+  content: "  ✎";
+  color: #f0ad00;
+  font-size: 12px;
+}
+
+.editable-item {
+  min-width: 120px;
+}
+
+/* ==========================================
+   MODAL PURCHASE ORDER - 100% ANCHO
+   ========================================== */
+
+#modalEditar .modal-dialog.modal-purchase-order {
+  width: 100vw;
+  max-width: 100vw;
+  margin: 0;
+}
+
+#modalEditar .modal-content {
+  width: 100%;
+  border-radius: 0;
+}
+
+/* ==========================================
+   MODAL PURCHASE ORDER - AGREGAR ITEM
+========================================== */
+
+.modal-purchase-order {
+  max-width: 95vw !important;
+  width: 95vw !important;
+  margin: 1.75rem auto;
+}
+
+.modal-purchase-order .modal-content {
+  width: 100%;
+  min-height: 400px;
+}
+
+/* ==========================================
+   COLORES MODIFICAR STATUS QUOTE
+========================================== */
+.status-select {
+  font-weight: 600;
+  text-align: center;
+}
+
+.status-aceptada {
+  background-color: #198754;
+  color: white;
+  border-color: #198754;
+}
+
+.status-rechazada {
+  background-color: #dc3545;
+  color: white;
+  border-color: #dc3545;
+}
+
+.status-sin {
+  background-color: #6c757d;
+  color: white;
+  border-color: #6c757d;
+}
+
+.status-select option {
+  background-color: white !important;
+  color: black !important;
+}
+
+.status-pendiente {
+  background-color: #dc3545 !important;
+  color: white !important;
+  border-color: #dc3545 !important;
+}
+
+.status-pagada {
+  background-color: #198754 !important;
+  color: white !important;
+  border-color: #198754 !important;
+}
+
+/* Opciones del desplegable */
+.status-select option {
+  background-color: white !important;
+  color: black !important;
+}
+
+/* ==========================================
+   REDIMENSIONAMIENTO DE COLUMNAS tablaCotizaciones
+   ========================================== */
+.table-responsive {
+  overflow-x: auto;
+}
+
+#tablaCotizaciones {
+  table-layout: fixed;
+  width: max-content;
+  min-width: 100%;
+}
+
+#tablaCotizaciones th,
+#tablaCotizaciones td {
+  position: relative;
+  overflow: hidden;
+}
+
+#tablaCotizaciones .resize-handle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 10;
+}
+
+#tablaCotizaciones .resize-handle:hover {
+  background: rgba(0, 123, 255, 0.35);
+}
+
+/* ==========================================
+   REDIMENSIONAMIENTO DE COLUMNAS - INVOICE
+   ========================================== */
+#tablaInvoices {
+  table-layout: fixed;
+  width: max-content;
+  min-width: 100%;
+}
+
+#tablaInvoices th,
+#tablaInvoices td {
+  position: relative;
+  overflow: hidden;
+}
+
+#tablaInvoices .resize-handle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 10;
+}
+
+#tablaInvoices .resize-handle:hover {
+  background: rgba(0, 123, 255, 0.35);
+}
+
+/* ==========================================
+   REDIMENSIONAMIENTO DE COLUMNAS tablaOrdenesCompra
+   ========================================== */
+
+#tablaOrdenesCompra {
+  table-layout: fixed;
+  width: max-content;
+  min-width: 100%;
+}
+
+#tablaOrdenesCompra th,
+#tablaOrdenesCompra td {
+  position: relative;
+  overflow: hidden;
+}
+
+#tablaOrdenesCompra .resize-handle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 10;
+}
+
+#tablaOrdenesCompra .resize-handle:hover {
+  background: rgba(0, 123, 255, 0.35);
+}
+
+/* ==========================================
+   REDIMENSIONAMIENTO DE COLUMNAS tablaPacking
+   ========================================== */
+#tablaPacking {
+  table-layout: fixed;
+  width: max-content;
+  min-width: 100%;
+}
+
+#tablaPacking th,
+#tablaPacking td {
+  position: relative;
+  overflow: hidden;
+}
+
+#tablaPacking .resize-handle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 10;
+}
+
+#tablaPacking .resize-handle:hover {
+  background: rgba(0, 123, 255, 0.35);
+}
+
+/* ==========================================
+   DASHBOARD
+   ========================================== */
+.dashboard-cards {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ==========================================
+   FILA
+   ========================================== */
+.dashboard-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* ==========================================
+   CARD
+   ========================================== */
+.dashboard-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px 28px;
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #eeeeee;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* ==========================================
+   EFECTO AL PASAR EL MOUSE
+   ========================================== */
+
+.dashboard-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* ==========================================
+   TITULO
+   ========================================== */
+
+.dashboard-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #6c757d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+/* ==========================================
+   VALOR
+   ========================================== */
+
+.dashboard-card-value {
+  font-size: 30px;
+  font-weight: 700;
+  color: #212529;
+  line-height: 1.2;
+}
+
+/* ==========================================
+   PROFIT
+   ========================================== */
+
+.profit-card {
+  border-top: 4px solid #198754;
+}
+
+.profit-card .dashboard-card-value {
+  color: #198754;
+}
+
+/* REPAIR ORDER APROBADA */
+.status-aprobada {
+  background-color: #198754 !important;
+  color: white !important;
+  border-color: #198754 !important;
+  font-weight: bold;
+}
+
+/* REPAIR ORDER PENDIENTE */
+.status-pendiente {
+  background-color: lightgray !important;
+  color: #212529 !important;
+  border-color: lightgray !important;
+  font-weight: bold;
+}
+
+#ColumnaDetallesReparacion {
+  min-width: 1600px;
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+#contenedorTablaReparacion {
+  width: 100%;
+  max-height: 450px;
+  overflow-x: auto;
+  overflow-y: auto;
+  border: 1px solid #dee2e6;
+}
+
+#ColumnaDetallesReparacion {
+  min-width: 1600px;
+  white-space: nowrap;
+  margin-bottom: 0;
+}
+
+#ColumnaDetallesReparacion thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: #212529;
+  color: white;
+}
+
+/* =================================
+   HEADER EXCLUSIVO REPAIR ORDER
+================================= */
+
+.header-repair {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  border-bottom: 2px solid #333;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.header-repair .header-left {
+  display: flex;
+  align-items: flex-end;
+  width: 70%;
+}
+
+.header-repair .header-left img {
+  width: 245px;
+  height: auto;
+  object-fit: contain;
+}
+
+.header-repair .empresa-info {
+  margin-left: 15px;
+  margin-bottom: 5px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.header-repair .empresa-email {
+  font-size: 10px;
+}
+
+.header-repair .quote-box {
+  width: 30%;
+  text-align: right;
+  font-size: 10px;
+  line-height: 1.5;
+  padding: 0;
+  margin: 0;
+}
+
+.header-repair .quote-box b {
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.ro-page {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 25px 20px;
+  box-sizing: border-box;
+}
+
+/* ENCABEZADO */
+.ro-header {
+  margin-bottom: 22px;
+}
+
+.ro-header h3 {
+  font-size: 25px;
+  font-weight: 700;
+  color: #263445;
+  margin: 0;
+}
+
+.ro-header p {
+  color: #84909e;
+  font-size: 14px;
+  margin: 5px 0 0;
+}
+
+/* BUSCADOR */
+.ro-search {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  max-width: 700px;
+}
+
+.ro-search input {
+  height: 44px;
+  border-radius: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.ro-search button {
+  height: 44px;
+  min-width: 90px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+s
+/* TARJETA */
+.ro-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  border: 1px solid #edf0f3;
+}
+
+/* TABLA */
+.ro-table {
+  width: 100%;
+  min-width: 650px;
+  margin-bottom: 0;
+  vertical-align: middle;
+}
+
+.ro-table thead th {
+  background: #263238;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 14px 12px;
+  white-space: nowrap;
+}
+
+.ro-table tbody td {
+  padding: 12px;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.ro-table tbody tr:hover {
+  background: #f5f8fc;
+}
+
+/* PAGINACIÓN */
+.ro-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 22px;
+}
+
+.status-card {
+  display: inline-block;
+  min-width: 115px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.status-pendiente {
+  background-color: #e9ecef !important;
+  color: #495057 !important;
+  border-color: #dee2e6 !important;
+}
+
+.status-aprobada {
+  background-color: #198754 !important;
+  color: white !important;
+  border-color: #157347 !important;
+}
+
+.status-rechazado {
+  background-color: #dc3545 !important;
+  color: white !important;
+  border-color: #bb2d3b !important;
+}
+
+/* VISOR DE FOTOGRAFÍAS */
+#modalGaleriaFotos .modal-content {
+  background: #111820;
+}
+
+.visor-foto-container {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  min-height: 350px;
+  display: block;
+  background: #080c10;
+  overflow: auto;
+  touch-action: pan-x pan-y;
+  scrollbar-width: auto;
+  scrollbar-color: #8b949e #202830;
+}
+
+#imagenGaleriaPrincipal {
+  display: none;
+  max-width: none;
+  max-height: none;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  touch-action: none;
+  cursor: default;
+  transform: none !important;
+}
+
+#cargandoFotoGaleria {
+  position: absolute;
+  z-index: 2;
+  color: white;
+}
+
+/* BOTONES DE NAVEGACIÓN */
+
+.visor-flecha {
+  position: absolute;
+  z-index: 100;
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 60px;
+
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #17212b !important;
+
+  font-family: Arial, sans-serif !important;
+  font-size: 30px !important;
+  font-weight: bold !important;
+
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.visor-anterior {
+  left: 10px;
+}
+
+.visor-siguiente {
+  right: 10px;
+}
+
+.visor-flecha:disabled {
+  opacity: 0.35 !important;
+}
+
+.visor-anterior {
+  left: 10px;
+}
+
+.visor-siguiente {
+  right: 10px;
+}
+
+.visor-flecha:disabled {
+  opacity: 0.35 !important;
+  cursor: not-allowed;
+}
+
+.visor-flecha:not(:disabled):active {
+  background: #198754 !important;
+  color: white !important;
+}
+
+.visor-flecha:disabled {
+  opacity: 0.35 !important;
+  cursor: not-allowed;
+}
+
+.visor-informacion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 12px 18px;
+  background: #1c2733;
+  color: white;
+}
+
+/* ADAPTACIÓN PARA TELÉFONOS */
+
+@media (max-width: 576px) {
+  #modalGaleriaFotos .modal-dialog {
+    margin: 0;
+  }
+
+  #modalGaleriaFotos .modal-content {
+    height: 100dvh;
+    border: none;
+    border-radius: 0;
+  }
+
+  #modalGaleriaFotos .modal-header {
+    padding: 12px;
+  }
+
+  #modalGaleriaFotos .modal-title {
+    font-size: 16px;
+  }
+
+  #modalGaleriaFotos .modal-body {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .visor-foto-container {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
+
+  #imagenGaleriaPrincipal {
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: fill;
+  }
+
+  .visor-flecha {
+    width: 42px;
+    height: 55px;
+    font-size: 27px !important;
+  }
+
+  .visor-anterior {
+    left: 7px;
+  }
+
+  .visor-siguiente {
+    right: 7px;
+  }
+
+  .visor-informacion {
+    padding: 14px;
+    font-size: 13px;
+  }
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+  .ro-page {
+    padding: 18px 12px;
+  }
+
+  .ro-header h3 {
+    font-size: 21px;
+  }
+
+  .ro-card {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .ro-table {
+    min-width: 650px;
+  }
+}
+
+/* MOVIL */
+@media (max-width: 480px) {
+  .ro-page {
+    padding: 14px 10px;
+  }
+
+  .ro-header {
+    margin-bottom: 16px;
+  }
+
+  .ro-header h3 {
+    font-size: 19px;
+  }
+
+  .ro-search {
+    gap: 9px;
+  }
+
+  .ro-search button {
+    width: 20%;
+  }
+
+  .ro-card {
+    padding: 10px;
+  }
+
+  .ro-table thead th,
+  .ro-table tbody td {
+    font-size: 12px;
+    padding: 10px 8px;
+  }
+
+  .ro-pagination {
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .ro-pagination button {
+    min-height: 40px;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+@media (max-width: 768px) {
+  .dashboard-cards {
+    gap: 15px;
+  }
+
+  .dashboard-row {
+    grid-template-columns: 1fr;
+
+    gap: 15px;
+  }
+
+  .dashboard-card {
+    min-height: 110px;
+
+    padding: 20px;
+  }
+
+  .dashboard-card-value {
+    font-size: 26px;
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .login-container {
+    flex-direction: column;
+  }
+
+  .brand-panel,
+  .login-panel {
+    width: 100%;
+  }
+
+  .brand-panel {
+    min-height: 300px;
+  }
+
+  .brand-panel h1 {
+    font-size: 28px;
+  }
+
+  .airplane {
+    font-size: 70px;
+  }
+
+  .login-card {
+    margin-top: -50px;
+  }
+}
+
+#modalGaleriaFotos .visor-foto-container {
+  touch-action: none !important;
+  overflow: auto !important;
+}
+
+#modalGaleriaFotos #imagenGaleriaPrincipal {
+  touch-action: none !important;
+  max-width: none !important;
+  max-height: none !important;
+  user-select: none !important;
+  -webkit-user-drag: none !important;
+}

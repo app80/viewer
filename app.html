@@ -1,0 +1,1386 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes"
+    />
+
+    <!doctype html>
+
+    <html lang="es">
+      <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <title>Repairs Orders</title>
+
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+        />
+
+        <link rel="stylesheet" href="styles.css" />
+        <link rel="icon" type="image/png" href="imagenes/favicon.png" />
+      </head>
+
+      <body>
+        <div class="layout">
+          <div class="ro-page">
+            <div class="ro-header">
+              <h3>REPAIR ORDERS</h3>
+              <p>Gestión de órdenes de reparación</p>
+            </div>
+
+            <div class="ro-search">
+              <input
+                type="text"
+                id="buscarReparacion"
+                class="form-control"
+                placeholder="Buscar Repair Order..."
+              />
+              <button class="btn btn-primary" onclick="buscarReparacion()">
+                Buscar
+              </button>
+            </div>
+
+            <div class="ro-card">
+              <div class="table-responsive">
+                <table class="table ro-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>REPAIRS OR</th>
+                      <th>Order Date</th>
+                      <th>Status</th>
+                      <th style="text-align: center">Images</th>
+                      <th style="text-align: center">PDF</th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="tablaBody">
+                    <!-- Aquí se cargan tus registros -->
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="ro-pagination">
+                <!-- Aquí mantienes tus botones Last y Next -->
+                <div class="d-flex justify-content-center gap-3 mt-3">
+                  <button class="btn btn-secondary" onclick="anterior()">
+                    Last
+                  </button>
+                  <button class="btn btn-primary" onclick="siguiente()">
+                    Next
+                  </button>
+                  <div id="infoPagina" style="font-weight: 600"></div>
+                  <div
+                    id="infoBusqueda"
+                    style="font-size: 13px; color: #198754"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODAL GALERIA FOTOS -->
+        <div class="modal fade" id="modalGaleriaFotos" tabindex="-1">
+          <div
+            class="modal-dialog modal-xl modal-dialog-centered modal-fullscreen-sm-down"
+          >
+            <div class="modal-content bg-dark text-white">
+              <!-- HEADER -->
+              <div class="modal-header border-secondary">
+                <div>
+                  <h5 class="modal-title">
+                    <i class="bi bi-images"></i>
+                    Fotografías Repair Order
+                  </h5>
+
+                  <small id="tituloGaleriaFotos" class="text-secondary"></small>
+                </div>
+
+                <button
+                  type="button"
+                  class="btn-close btn-close-white"
+                  data-bs-dismiss="modal"
+                ></button>
+              </div>
+
+              <!-- BODY -->
+              <div class="modal-body p-0 d-flex flex-column">
+                <div class="visor-foto-container">
+                  <!-- FOTO ANTERIOR -->
+                  <button
+                    type="button"
+                    class="visor-flecha visor-anterior"
+                    id="btnFotoAnterior"
+                    onclick="cambiarFotoGaleria(-1)"
+                    aria-label="Fotografía anterior"
+                  >
+                    &#10094;
+                  </button>
+
+                  <!-- CARGANDO -->
+                  <div id="cargandoFotoGaleria">
+                    <div class="spinner-border text-light"></div>
+                  </div>
+
+                  <!-- IMAGEN PRINCIPAL -->
+                  <img
+                    id="imagenGaleriaPrincipal"
+                    src=""
+                    alt="Fotografía Repair Order"
+                  />
+
+                  <!-- FOTO SIGUIENTE -->
+                  <button
+                    type="button"
+                    class="visor-flecha visor-siguiente"
+                    id="btnFotoSiguiente"
+                    onclick="cambiarFotoGaleria(1)"
+                    aria-label="Fotografía siguiente"
+                  >
+                    &#10095;
+                  </button>
+                </div>
+
+                <!-- INFORMACIÓN -->
+                <div class="visor-informacion">
+                  <div id="nombreFotoGaleria"></div>
+
+                  <span id="posicionFotoGaleria"> 0 / 0 </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <script>
+          //const API = "http://localhost:8000";
+          const API = "http://203.161.62.74:8000";
+
+          let pagina = 1;
+          let totalPaginas = 1;
+
+          let fotosGaleriaActual = [];
+          let indiceFotoGaleria = 0;
+
+          function toggleMenu() {
+            document.getElementById("sidebar").classList.toggle("activo");
+          }
+
+          function toggleSubmenu(id) {
+            const menu = document.getElementById(id);
+            menu.style.display =
+              menu.style.display === "block" ? "none" : "block";
+          }
+
+          // ============================
+          // FORMATOS INPUTS
+          // ============================
+          function formatoInput(fecha) {
+            if (!fecha) return "";
+            return fecha.split("T")[0]; // 🔥 clave
+          }
+
+          // ============================
+          // FORMATEAR FECHA
+          // ============================
+          function formatearFecha(fecha) {
+            if (!fecha) return "";
+            return String(fecha).substring(0, 10);
+          }
+
+          function escaparHTML(valor) {
+            return String(valor)
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;")
+              .replace(/"/g, "&quot;")
+              .replace(/'/g, "&#039;");
+          }
+
+          // ============================
+          // CARGAR REPARACIONES
+          // ============================
+          async function cargarTabla() {
+            try {
+              const res = await fetch(
+                `${API}/reparaciones?page=${pagina}&limit=10`,
+              );
+
+              // VALIDAR RESPUESTA
+              if (!res.ok) {
+                const text = await res.text();
+                console.error("ERROR BACKEND:", text);
+                throw new Error("Error en servidor");
+              }
+
+              const data = await res.json();
+              const tabla = document.getElementById("tablaBody");
+
+              document.getElementById("infoBusqueda").innerText = "";
+              tabla.innerHTML = "";
+
+              // VALIDAR REGISTROS
+              if (!data || !data.data || data.data.length === 0) {
+                tabla.innerHTML = `
+                  <tr>
+                    <td colspan="8" class="text-center text-muted">
+                      No hay reparaciones registradas
+                    </td>
+                  </tr>
+                `;
+
+                document.getElementById("infoPagina").innerText =
+                  "Sin registros";
+
+                totalPaginas = 1;
+                return;
+              }
+
+              // CARGAR REPARACIONES
+              data.data.forEach((item, index) => {
+                // STATUS ACTUAL
+                const status = (item.status || "Pendiente").trim();
+                const statusNormalizado = status.toLowerCase();
+
+                const estaAprobada = statusNormalizado === "aprobada";
+                const estaRechazada = statusNormalizado === "rechazado";
+
+                let statusClass = "status-pendiente";
+
+                if (estaAprobada) {
+                  statusClass = "status-aprobada";
+                } else if (estaRechazada) {
+                  statusClass = "status-rechazado";
+                }
+
+                // GENERAR FILA
+                tabla.innerHTML += `
+                  <tr>
+
+                    <!-- NUMERO -->
+                    <td>
+                      <strong>
+                        ${(pagina - 1) * data.limit + index + 1}
+                      </strong>
+                    </td>
+
+                    <!-- REPAIRS OR -->
+                    <td
+                      class="quote-cell"
+                      onclick="copiarQuote(this)"
+                    >
+                      ${item.myrepair || ""}
+                    </td>
+
+                    <!-- ORDER DATE -->
+                    <td >
+                      ${formatearFecha(item.date_repair)}
+                    </td>
+
+                    <!-- STATUS -->
+                    <td id="status-columna">
+                       <select
+                         class="form-select form-select-sm status-select ${statusClass}"
+                         data-id="${item.id}"
+                         data-estado-anterior="${status}"
+                         onchange="cambiarStatusReparacion(${item.id}, this.value, this)"
+                       >
+
+                        <option
+                          value="Pendiente"
+                          ${statusNormalizado === "pendiente" ? "selected" : ""}
+                        >
+                          Pendiente
+                        </option>
+
+                        <option
+                          value="Aprobada"
+                          ${estaAprobada ? "selected" : ""}
+                        >
+                          Aprobada
+                        </option>
+
+                        <option
+                          value="Rechazado"
+                          ${estaRechazada ? "selected" : ""}
+                        >
+                          Rechazado
+                        </option>
+
+                      </select>
+                    </td>
+
+                    <!-- ACTION -->
+                    <td class="text-center">
+
+                      <!-- GALERIA FOTOS -->
+                      <button
+                        type="button"
+                        class="btn btn-sm d-inline-flex align-items-center gap-2"
+                        style="
+                          background-color: #212529;
+                          color: white;
+                          border-radius: 10px;
+                          border: none;
+                          padding: 6px 12px;
+                          font-weight: 600;
+                        "
+                        onclick="abrirGaleriaFotos(${item.id})"
+                        title="Ver fotografías"
+                      >
+                        <i class="bi bi-images"></i>
+                        Fotos
+
+                        <span
+                          class="badge rounded-pill"
+                          style="background-color: #198754; color: white;"
+                          id="contador-fotos-${item.id}"
+                        >
+                          ${item.total_imagenes || 0}
+                        </span>
+                      </button>
+
+
+                    </td>
+
+                    <td class="text-center">
+          
+                      <!-- VER -->
+                      <button
+                        class="btn btn-primary btn-sm"
+                        onclick="generarPDFReparacion(${item.id})"
+                        >
+                        👁 Ver
+                      </button>
+
+                    </td>
+
+
+                  </tr>
+                `;
+              });
+
+              // PAGINACION
+              totalPaginas = Math.ceil(data.total / data.limit);
+
+              document.getElementById("infoPagina").innerText =
+                `Página ${pagina} de ${totalPaginas}`;
+            } catch (error) {
+              console.error("ERROR FRONT:", error);
+
+              Swal.fire({
+                icon: "error",
+                title: "Error",
+                text: "Error conectando con el servidor",
+              });
+            }
+          }
+
+          // ============================
+          // CAMBIAR STATUS ORDER
+          // ============================
+          async function cambiarStatusReparacion(id, nuevoStatus, select) {
+            try {
+              const estadosPermitidos = ["Pendiente", "Aprobada", "Rechazado"];
+
+              if (!estadosPermitidos.includes(nuevoStatus)) {
+                throw new Error("Estado no válido");
+              }
+
+              const estadoAnterior =
+                select.dataset.estadoAnterior || "Pendiente";
+
+              select.disabled = true;
+
+              const res = await fetch(`${API}/reparaciones/${id}/status`, {
+                method: "PUT",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                  status: nuevoStatus,
+                }),
+              });
+
+              const data = await res.json();
+
+              if (!res.ok || !data.ok) {
+                throw new Error(
+                  data.error || "No se pudo actualizar el estado",
+                );
+              }
+
+              // GUARDAR NUEVO ESTADO
+              select.dataset.estadoAnterior = nuevoStatus;
+
+              // ACTUALIZAR COLORES
+              select.classList.remove(
+                "status-pendiente",
+                "status-aprobada",
+                "status-rechazado",
+              );
+
+              if (nuevoStatus === "Aprobada") {
+                select.classList.add("status-aprobada");
+              } else if (nuevoStatus === "Rechazado") {
+                select.classList.add("status-rechazado");
+              } else {
+                select.classList.add("status-pendiente");
+              }
+
+              // PRIMER SWAL: ACTUALIZACION
+              await Swal.fire({
+                icon: "success",
+                title: "Estado actualizado",
+                text: `La Repair Order ahora está: ${nuevoStatus}`,
+                timer: 1800,
+                showConfirmButton: false,
+              });
+
+              // SEGUNDO SWAL: NOTIFICACION DE CORREO
+              if (nuevoStatus === "Aprobada" || nuevoStatus === "Rechazado") {
+                if (data.correoEnviado) {
+                  await Swal.fire({
+                    icon: "success",
+                    title: "Correo enviado",
+                    html: `
+                      <p>La notificación fue enviada correctamente.</p>
+                      <strong>${nuevoStatus}</strong>
+                    `,
+                    confirmButtonText: "Aceptar",
+                    confirmButtonColor: "#198754",
+                  });
+                } else {
+                  await Swal.fire({
+                    icon: "warning",
+                    title: "Estado actualizado",
+                    text: data.errorCorreo
+                      ? `No se pudo enviar el correo: ${data.errorCorreo}`
+                      : "No se confirmó el envío del correo.",
+                    confirmButtonText: "Aceptar",
+                  });
+                }
+              }
+            } catch (error) {
+              console.error("ERROR CAMBIANDO STATUS:", error);
+
+              await Swal.fire({
+                icon: "error",
+                title: "Error",
+                text: error.message || "No se pudo actualizar el estado",
+              });
+
+              select.value = select.dataset.estadoAnterior || "Pendiente";
+            } finally {
+              select.disabled = false;
+            }
+          }
+
+          // ============================
+          // BUSCAR REPARACIONES
+          // ============================
+          async function buscarReparacion() {
+            try {
+              const texto = document
+                .getElementById("buscarReparacion")
+                .value.trim();
+
+              if (!texto) {
+                document.getElementById("infoBusqueda").innerText = "";
+                pagina = 1;
+                return cargarTabla();
+              }
+
+              const res = await fetch(
+                `${API}/reparaciones/buscar?q=${encodeURIComponent(texto)}`,
+              );
+
+              if (!res.ok) {
+                throw new Error("Error buscando reparaciones");
+              }
+
+              const data = await res.json();
+              const tabla = document.getElementById("tablaBody");
+              tabla.innerHTML = "";
+
+              // ============================
+              // VALIDAR RESULTADOS
+              // ============================
+              if (!data || data.length === 0) {
+                tabla.innerHTML = `
+                  <tr>
+                    <td colspan="8" class="text-center text-muted">
+                      No se encontraron reparaciones
+                    </td>
+                  </tr>
+                `;
+
+                Swal.fire({
+                  icon: "warning",
+                  title: "Búsqueda no exitosa",
+                  timer: 2000,
+                  showConfirmButton: false,
+                });
+
+                document.getElementById("infoBusqueda").innerText = "";
+
+                return;
+              }
+
+              // CARGAR RESULTADOS
+              data.forEach((item, index) => {
+                const status = item.status || "Pendiente Aprobacion";
+                const estaAprobada = status.trim().toLowerCase() === "aprobada";
+
+                // COLOR STATUS
+                const statusClass = estaAprobada
+                  ? "status-aprobada"
+                  : "status-pendiente";
+
+                // GENERAR FILAS
+                tabla.innerHTML += `
+                  <tr>
+
+                    <!-- NUMERO -->
+                    <td>
+                      <strong>${index + 1}</strong>
+                    </td>
+
+                    <!-- REPAIRS OR -->
+                    <td
+                      class="quote-cell"
+                      onclick="copiarQuote(this)"
+                    >
+                      ${item.myrepair || ""}
+                    </td>
+
+
+                    <!-- ORDER DATE -->
+                    <td>
+                      ${formatearFecha(item.date_repair)}
+                    </td>
+
+                    <!-- STATUS -->
+                    <td>
+                      <select
+                        class="form-select form-select-sm status-select ${statusClass}"
+                        data-id="${item.id}"
+                        onchange="cambiarStatusReparacion(${item.id}, this.value, this)"
+                      >
+
+                        <option
+                          value="Pendiente Aprobacion"
+                          ${!estaAprobada ? "selected" : ""}
+                        >
+                          Pendiente Aprobacion
+                        </option>
+
+                        <option
+                          value="Aprobada"
+                          ${estaAprobada ? "selected" : ""}
+                        >
+                          Aprobada
+                        </option>
+
+                      </select>
+                    </td>
+
+                    <!-- ACTION -->
+                    <td class="text-center">
+
+                      <button
+                        class="btn btn-primary btn-sm"
+                        onclick="verReparacion(${item.id})"
+                      >
+                        👁 Ver
+                      </button>
+
+
+                    </td>
+
+                  </tr>
+                `;
+              });
+
+              // MOSTRAR RESULTADOS
+              document.getElementById("infoBusqueda").innerText =
+                `${data.length} resultado(s) encontrado(s)`;
+            } catch (error) {
+              console.error("ERROR BUSCANDO REPARACIONES:", error);
+
+              Swal.fire(
+                "Error",
+                "Error en la búsqueda de reparaciones",
+                "error",
+              );
+            }
+          }
+
+          // ============================
+          // VER INVOICE FORMATO PDF
+          // ============================
+          function verReparacion(id) {
+            window.open(`repairpdf.html?id=${id}`, "_blank");
+          }
+
+          // ========================================
+          // GENERAR PDF
+          // ========================================
+          function generarPDFReparacion(id) {
+            window.open(`repairpdf.html?id=${id}`, "_blank");
+          }
+
+          // =================================
+          // CALCULO AUTOMATICO REPAIR ITEMS
+          // =================================
+          function recalcularItemReparacion() {
+            const qty = Number(document.getElementById("repairQty").value || 0);
+
+            const price = Number(
+              document.getElementById("repairPrice").value || 0,
+            );
+
+            const discount = Number(
+              document.getElementById("repairDiscount").value || 0,
+            );
+
+            const myprice = Number(
+              document.getElementById("repairMyPrice").value || 0,
+            );
+
+            // PRECIO CON DESCUENTO
+            const unitPrice = price - (price * discount) / 100;
+
+            // TOTAL ITEM
+            const totalItem = qty * unitPrice;
+
+            // DESCUENTO EN DINERO
+            const descuentoMonto = price * qty * (discount / 100);
+
+            // GANANCIA BRUTA
+            const gananciaBruta = (price - myprice) * qty;
+
+            // GANANCIA FINAL
+            const gananciaFinal = gananciaBruta - descuentoMonto;
+
+            // ACTUALIZAR CAMPOS
+            document.getElementById("repairUnitPrice").value =
+              unitPrice.toFixed(2);
+
+            document.getElementById("repairTotalItem").value =
+              totalItem.toFixed(2);
+
+            document.getElementById("repairGanancia").value =
+              gananciaFinal.toFixed(2);
+          }
+
+          // =================================
+          // EVENTOS AUTOMATICOS REPAIR ITEMS
+          // =================================
+          function activarCalculosReparacion() {
+            const campos = [
+              "repairQty",
+              "repairPrice",
+              "repairDiscount",
+              "repairMyPrice",
+            ];
+
+            campos.forEach((id) => {
+              const campo = document.getElementById(id);
+
+              if (campo) {
+                campo.addEventListener("input", recalcularItemReparacion);
+              }
+            });
+          }
+
+          // =============================================
+          // ABRIR GALERIA FOTOS REPAIR ORDER SELECCIONADA
+          // =============================================
+          window.abrirGaleriaFotos = async function (id) {
+            console.log("ABRIENDO GALERÍA:", id);
+
+            const modalElement = document.getElementById("modalGaleriaFotos");
+
+            if (!modalElement) {
+              console.error("No existe el modal modalGaleriaFotos");
+
+              return Swal.fire({
+                icon: "error",
+                title: "Modal no encontrado",
+                text: "No se encontró el HTML del visor de fotografías.",
+              });
+            }
+
+            if (typeof bootstrap === "undefined") {
+              console.error("Bootstrap no está cargado");
+
+              return Swal.fire({
+                icon: "error",
+                title: "Error de Bootstrap",
+                text: "Bootstrap no está disponible.",
+              });
+            }
+
+            // Reiniciar galería
+            fotosGaleriaActual = [];
+            indiceFotoGaleria = 0;
+
+            const imagen = document.getElementById("imagenGaleriaPrincipal");
+            const cargando = document.getElementById("cargandoFotoGaleria");
+
+            imagen.src = "";
+            imagen.style.display = "none";
+
+            cargando.style.display = "block";
+            cargando.innerHTML = `
+              <div class="spinner-border text-light"></div>
+              <p class="mt-2">Cargando fotografías...</p>
+            `;
+
+            document.getElementById("tituloGaleriaFotos").textContent =
+              "Repair Order ID: " + id;
+
+            document.getElementById("nombreFotoGaleria").textContent = "";
+
+            // ABRIR MODAL
+            const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+            modal.show();
+
+            try {
+              const response = await fetch(
+                `${API}/reparaciones/${id}/imagenes`,
+              );
+
+              const data = await response.json();
+
+              if (!response.ok || !data.ok) {
+                throw new Error(data.error || "Error consultando fotografías");
+              }
+
+              fotosGaleriaActual = data.imagenes || [];
+
+              document.getElementById("tituloGaleriaFotos").textContent =
+                data.myrepair || `Repair Order ID: ${id}`;
+
+              if (fotosGaleriaActual.length === 0) {
+                cargando.innerHTML = `
+                  <div class="text-center text-secondary">
+                    <i class="bi bi-image fs-1"></i>
+                    <p>No hay fotografías disponibles.</p>
+                  </div>
+                `;
+
+                actualizarControlesGaleria();
+                return;
+              }
+
+              indiceFotoGaleria = 0;
+              mostrarFotoGaleria();
+            } catch (error) {
+              console.error("ERROR ABRIENDO GALERÍA:", error);
+
+              cargando.innerHTML = `
+                <div class="text-center text-danger">
+                  <i class="bi bi-exclamation-triangle fs-1"></i>
+                  <p>${error.message}</p>
+                </div>
+              `;
+
+              Swal.fire({
+                icon: "error",
+                title: "Error cargando fotografías",
+                text: error.message,
+              });
+            }
+          };
+
+          // =============================================
+          // MOSTRAR FOTOS EN MODAL
+          // =============================================
+          function mostrarFotoGaleria() {
+            if (!fotosGaleriaActual || fotosGaleriaActual.length === 0) return;
+
+            const foto = fotosGaleriaActual[indiceFotoGaleria];
+
+            const imagen = document.getElementById("imagenGaleriaPrincipal");
+            const cargando = document.getElementById("cargandoFotoGaleria");
+
+            // Reiniciar variables sin ajustar todavía la imagen anterior
+            nivelZoom = 1;
+            arrastrando = false;
+            anchoImagenBase = 0;
+            altoImagenBase = 0;
+
+            visorGaleria.scrollLeft = 0;
+            visorGaleria.scrollTop = 0;
+
+            imagen.style.display = "none";
+            imagen.style.width = "auto";
+            imagen.style.height = "auto";
+            imagen.style.transform = "none";
+
+            cargando.style.display = "block";
+            cargando.innerHTML = `
+                  <div class="spinner-border text-light"></div>
+                  <p class="mt-2">Cargando fotografía...</p>
+              `;
+
+            imagen.onload = function () {
+              // Reiniciar zoom al cargar la fotografía nueva
+              nivelZoom = 1;
+              arrastrando = false;
+
+              imagen.style.display = "block";
+
+              ajustarImagenAlVisor();
+
+              visorGaleria.scrollLeft = 0;
+              visorGaleria.scrollTop = 0;
+
+              cargando.style.display = "none";
+            };
+
+            imagen.onerror = function () {
+              cargando.innerHTML = `
+                      <div class="text-center text-danger">
+                          <i class="bi bi-exclamation-triangle fs-1"></i>
+                          <p>No se pudo cargar esta fotografía.</p>
+                      </div>
+                  `;
+            };
+
+            imagen.src = new URL(foto.ruta, API).href;
+
+            document.getElementById("nombreFotoGaleria").textContent =
+              foto.nombre || "Fotografía";
+
+            actualizarControlesGaleria();
+          }
+
+          // =============================================
+          // ACTUALIZAR CONTROLES MODAL GALERIA
+          // =============================================
+          function actualizarControlesGaleria() {
+            const total = fotosGaleriaActual.length;
+
+            document.getElementById("posicionFotoGaleria").textContent =
+              total > 0 ? `${indiceFotoGaleria + 1} / ${total}` : "0 / 0";
+
+            document.getElementById("btnFotoAnterior").disabled =
+              total === 0 || indiceFotoGaleria === 0;
+
+            document.getElementById("btnFotoSiguiente").disabled =
+              total === 0 || indiceFotoGaleria === total - 1;
+          }
+
+          // =============================================
+          // NAVEGADOR IMAGENES
+          // =============================================
+          function cambiarFotoGaleria(direccion) {
+            const nuevoIndice = indiceFotoGaleria + direccion;
+
+            if (nuevoIndice < 0 || nuevoIndice >= fotosGaleriaActual.length) {
+              return;
+            }
+
+            indiceFotoGaleria = nuevoIndice;
+
+            mostrarFotoGaleria();
+          }
+
+          // =============================================
+          // SISTEMA DE ZOOM Y DESPLAZAMIENTO
+          // =============================================
+          let nivelZoom = 1;
+
+          let anchoImagenBase = 0;
+          let altoImagenBase = 0;
+
+          let arrastrando = false;
+          let inicioX = 0;
+          let inicioY = 0;
+          let scrollInicialX = 0;
+          let scrollInicialY = 0;
+
+          const visorGaleria = document.querySelector(".visor-foto-container");
+          const imagenPan = document.getElementById("imagenGaleriaPrincipal");
+
+          // =============================================
+          // CALCULAR TAMAÑO INICIAL DE LA IMAGEN
+          // =============================================
+          function ajustarImagenAlVisor() {
+            if (!imagenPan.naturalWidth || !imagenPan.naturalHeight) return;
+
+            const anchoDisponible = visorGaleria.clientWidth;
+            const altoDisponible = visorGaleria.clientHeight;
+
+            const proporcion = Math.min(
+              anchoDisponible / imagenPan.naturalWidth,
+              altoDisponible / imagenPan.naturalHeight,
+            );
+
+            anchoImagenBase = imagenPan.naturalWidth * proporcion;
+            altoImagenBase = imagenPan.naturalHeight * proporcion;
+
+            aplicarZoom();
+          }
+
+          // =============================================
+          // APLICAR ZOOM
+          // =============================================
+          function aplicarZoom() {
+            if (!anchoImagenBase || !altoImagenBase) return;
+
+            imagenPan.style.width = `${anchoImagenBase * nivelZoom}px`;
+            imagenPan.style.height = `${altoImagenBase * nivelZoom}px`;
+
+            imagenPan.style.maxWidth = "none";
+            imagenPan.style.maxHeight = "none";
+
+            imagenPan.style.cursor = nivelZoom > 1 ? "grab" : "default";
+          }
+
+          // =============================================
+          // CAMBIAR ZOOM
+          // =============================================
+          function cambiarZoom(valor) {
+            const zoomAnterior = nivelZoom;
+
+            nivelZoom = Math.min(4, Math.max(1, nivelZoom + valor));
+
+            if (nivelZoom === zoomAnterior) return;
+
+            if (nivelZoom === 1) {
+              restablecerZoom();
+              return;
+            }
+
+            aplicarZoom();
+          }
+
+          // =============================================
+          // RESTABLECER ZOOM
+          // =============================================
+          function restablecerZoom() {
+            nivelZoom = 1;
+            arrastrando = false;
+
+            if (imagenPan.naturalWidth) {
+              ajustarImagenAlVisor();
+            }
+
+            visorGaleria.scrollLeft = 0;
+            visorGaleria.scrollTop = 0;
+          }
+
+          // =============================================
+          // ZOOM TÁCTIL CON DOS DEDOS EN GALERÍA
+          // =============================================
+
+          let distanciaInicialPinch = 0;
+          let zoomInicialPinch = 1;
+
+          let inicioPanX = 0;
+          let inicioPanY = 0;
+          let scrollPanX = 0;
+          let scrollPanY = 0;
+
+          function calcularDistanciaDedos(touches) {
+            const dx = touches[0].clientX - touches[1].clientX;
+            const dy = touches[0].clientY - touches[1].clientY;
+
+            return Math.sqrt(dx * dx + dy * dy);
+          }
+
+          visorGaleria.addEventListener(
+            "touchstart",
+            function (e) {
+              if (e.touches.length === 2) {
+                e.preventDefault();
+
+                distanciaInicialPinch = calcularDistanciaDedos(e.touches);
+                zoomInicialPinch = nivelZoom;
+              } else if (e.touches.length === 1 && nivelZoom > 1) {
+                inicioPanX = e.touches[0].clientX;
+                inicioPanY = e.touches[0].clientY;
+
+                scrollPanX = visorGaleria.scrollLeft;
+                scrollPanY = visorGaleria.scrollTop;
+              }
+            },
+            { passive: false },
+          );
+
+          visorGaleria.addEventListener(
+            "touchmove",
+            function (e) {
+              if (e.touches.length === 2) {
+                e.preventDefault();
+
+                const distanciaActual = calcularDistanciaDedos(e.touches);
+
+                if (distanciaInicialPinch > 0) {
+                  const factor = distanciaActual / distanciaInicialPinch;
+
+                  nivelZoom = Math.min(
+                    4,
+                    Math.max(1, zoomInicialPinch * factor),
+                  );
+
+                  aplicarZoom();
+                }
+              } else if (e.touches.length === 1 && nivelZoom > 1) {
+                e.preventDefault();
+
+                const desplazamientoX = e.touches[0].clientX - inicioPanX;
+                const desplazamientoY = e.touches[0].clientY - inicioPanY;
+
+                visorGaleria.scrollLeft = scrollPanX - desplazamientoX;
+                visorGaleria.scrollTop = scrollPanY - desplazamientoY;
+              }
+            },
+            { passive: false },
+          );
+
+          visorGaleria.addEventListener(
+            "touchend",
+            function (e) {
+              if (e.touches.length < 2) {
+                distanciaInicialPinch = 0;
+              }
+
+              if (e.touches.length === 0) {
+                inicioPanX = 0;
+                inicioPanY = 0;
+              }
+            },
+            { passive: false },
+          );
+
+          visorGaleria.addEventListener(
+            "touchcancel",
+            function () {
+              distanciaInicialPinch = 0;
+            },
+            { passive: false },
+          );
+
+          // ============================
+          // PAGINACION
+          // ============================
+          function siguiente() {
+            if (pagina < totalPaginas) {
+              pagina++;
+              cargarTabla();
+            }
+          }
+
+          function anterior() {
+            if (pagina > 1) {
+              pagina--;
+              cargarTabla();
+            }
+          }
+
+          // ============================
+          // COPIAR QUOTE + TOOLTIP
+          // ============================
+          function copiarQuote(el) {
+            const texto = el.innerText.trim();
+            if (!texto) return;
+
+            navigator.clipboard.writeText(texto);
+            mostrarTooltipCopiado(el);
+          }
+
+          function mostrarTooltipCopiado(el) {
+            const existente = document.getElementById("tooltipCopiado");
+            if (existente) existente.remove();
+
+            const rect = el.getBoundingClientRect();
+
+            const tooltip = document.createElement("div");
+            tooltip.id = "tooltipCopiado";
+            tooltip.innerText = "Copiado";
+
+            document.body.appendChild(tooltip);
+
+            tooltip.style.top = `${rect.top + window.scrollY - 18}px`;
+            tooltip.style.left = `${rect.left + rect.width / 2}px`;
+            tooltip.style.transform = "translateX(-50%)";
+
+            setTimeout(() => tooltip.classList.add("show"), 10);
+
+            setTimeout(() => {
+              tooltip.classList.remove("show");
+              setTimeout(() => tooltip.remove(), 200);
+            }, 1000);
+          }
+
+          // ==========================================
+          // REDIMENSIONAR COLUMNAS - INVOICE
+          // COMPORTAMIENTO TIPO EXCEL
+          // ==========================================
+          function activarResizeColumnas() {
+            const tabla = document.getElementById("tablaInvoices");
+
+            if (!tabla) return;
+
+            const headers = tabla.querySelectorAll("thead th");
+
+            headers.forEach((th, index) => {
+              // Evitar agregar el resize más de una vez
+              if (th.querySelector(".resize-handle")) return;
+
+              const handle = document.createElement("div");
+
+              handle.className = "resize-handle";
+
+              th.appendChild(handle);
+
+              // ==========================================
+              // DOBLE CLIC = AUTOAJUSTAR COLUMNA
+              // ==========================================
+
+              handle.addEventListener("dblclick", function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                autoAjustarColumna(index);
+              });
+
+              // ==========================================
+              // ARRASTRAR = REDIMENSIONAR
+              // ==========================================
+
+              handle.addEventListener("mousedown", function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const startX = e.pageX;
+
+                const col = tabla.querySelector(`col[data-col="${index}"]`);
+
+                if (!col) return;
+
+                const startWidth = col.getBoundingClientRect().width;
+
+                document.body.style.cursor = "col-resize";
+                document.body.style.userSelect = "none";
+
+                function resize(e) {
+                  const diferencia = e.pageX - startX;
+
+                  let nuevoAncho = startWidth + diferencia;
+
+                  // Ancho mínimo
+                  if (nuevoAncho < 40) {
+                    nuevoAncho = 40;
+                  }
+
+                  // ==========================================
+                  // CAMBIAR SOLAMENTE ESTA COLUMNA
+                  // ==========================================
+
+                  col.style.width = nuevoAncho + "px";
+
+                  th.style.width = nuevoAncho + "px";
+
+                  // ==========================================
+                  // RECALCULAR ANCHO TOTAL
+                  // SIN MODIFICAR LAS OTRAS COLUMNAS
+                  // ==========================================
+
+                  const cols = tabla.querySelectorAll("col");
+
+                  let anchoTotal = 0;
+
+                  cols.forEach((c) => {
+                    anchoTotal += c.getBoundingClientRect().width;
+                  });
+
+                  tabla.style.width = anchoTotal + "px";
+                }
+
+                function stopResize() {
+                  document.removeEventListener("mousemove", resize);
+
+                  document.removeEventListener("mouseup", stopResize);
+
+                  document.body.style.cursor = "";
+                  document.body.style.userSelect = "";
+
+                  // Guardar configuración
+                  guardarAnchosColumnas();
+                }
+
+                document.addEventListener("mousemove", resize);
+
+                document.addEventListener("mouseup", stopResize);
+              });
+            });
+
+            // Cargar anchos guardados
+            cargarAnchosColumnas();
+          }
+
+          // ==========================================
+          // AUTOAJUSTAR COLUMNA
+          // DOBLE CLIC
+          // ==========================================
+          function autoAjustarColumna(index) {
+            const tabla = document.getElementById("tablaInvoices");
+
+            if (!tabla) return;
+
+            const th = tabla.querySelector(`thead th:nth-child(${index + 1})`);
+
+            const col = tabla.querySelector(`col[data-col="${index}"]`);
+
+            if (!th || !col) return;
+
+            // ==========================================
+            // MEDIR EL CONTENIDO
+            // ==========================================
+
+            th.style.width = "auto";
+            col.style.width = "auto";
+
+            const celdas = tabla.querySelectorAll(
+              `thead th:nth-child(${index + 1}),
+               tbody td:nth-child(${index + 1})`,
+            );
+
+            let anchoMaximo = 60;
+
+            celdas.forEach((celda) => {
+              const ancho = celda.scrollWidth;
+
+              if (ancho > anchoMaximo) {
+                anchoMaximo = ancho;
+              }
+            });
+
+            // Espacio adicional
+            anchoMaximo += 20;
+
+            // Máximo permitido
+            if (anchoMaximo > 500) {
+              anchoMaximo = 500;
+            }
+
+            // ==========================================
+            // APLICAR SOLO A ESTA COLUMNA
+            // ==========================================
+
+            col.style.width = anchoMaximo + "px";
+
+            th.style.width = anchoMaximo + "px";
+
+            // ==========================================
+            // RECALCULAR ANCHO TOTAL
+            // ==========================================
+
+            const cols = tabla.querySelectorAll("col");
+
+            let anchoTotal = 0;
+
+            cols.forEach((c) => {
+              anchoTotal += c.getBoundingClientRect().width;
+            });
+
+            tabla.style.width = anchoTotal + "px";
+
+            // Guardar configuración
+            guardarAnchosColumnas();
+          }
+
+          // ==========================================
+          // GUARDAR ANCHOS DE COLUMNAS
+          // ==========================================
+          function guardarAnchosColumnas() {
+            const tabla = document.getElementById("tablaInvoices");
+
+            if (!tabla) return;
+
+            const cols = tabla.querySelectorAll("col");
+
+            const anchos = [];
+
+            cols.forEach((col, index) => {
+              anchos.push({
+                index: index,
+                width: col.getBoundingClientRect().width,
+              });
+            });
+
+            localStorage.setItem(
+              "invoice_column_widths",
+              JSON.stringify(anchos),
+            );
+          }
+
+          // ==========================================
+          // CARGAR ANCHOS DE COLUMNAS
+          // ==========================================
+          function cargarAnchosColumnas() {
+            const tabla = document.getElementById("tablaInvoices");
+
+            if (!tabla) return;
+
+            const guardados = localStorage.getItem("invoice_column_widths");
+
+            if (!guardados) return;
+
+            try {
+              const anchos = JSON.parse(guardados);
+
+              let anchoTotal = 0;
+
+              anchos.forEach((item) => {
+                const col = tabla.querySelector(
+                  `col[data-col="${item.index}"]`,
+                );
+
+                const th = tabla.querySelector(
+                  `thead th:nth-child(${item.index + 1})`,
+                );
+
+                if (col && th && item.width >= 40) {
+                  col.style.width = item.width + "px";
+
+                  th.style.width = item.width + "px";
+
+                  anchoTotal += item.width;
+                }
+              });
+
+              // ==========================================
+              // ESTABLECER ANCHO TOTAL DE LA TABLA
+              // ==========================================
+
+              if (anchoTotal > 0) {
+                tabla.style.width = anchoTotal + "px";
+              }
+            } catch (error) {
+              console.error("Error cargando anchos de columnas:", error);
+            }
+          }
+
+          cargarTabla();
+          activarResizeColumnas();
+        </script>
+
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+      </body>
+    </html>
+  </head>
+</html>
